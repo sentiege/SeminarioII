@@ -1,0 +1,627 @@
+{
+ "cmaps": {
+  "106": [
+   117,
+   "Movimientos Sociales",
+   [
+    [
+     "Participación",
+     [
+      "Acciones colectivas",
+      "Estructura horizontal",
+      "Conflicto con el poder"
+     ]
+    ],
+    [
+     "Identidad y Solidaridad",
+     [
+      "Valores y creencias",
+      "Cambio social"
+     ]
+    ]
+   ]
+  ],
+  "249": [
+   256,
+   "Movimientos Sociales",
+   [
+    [
+     "Tipo de cambio",
+     [
+      "Progresistas",
+      "Conservadores"
+     ]
+    ],
+    [
+     "Objetivo de cambio",
+     [
+      "Estructurales",
+      "Socioculturales"
+     ]
+    ],
+    [
+     "Estrategia",
+     [
+      "Instrumental",
+      "Expresiva"
+     ]
+    ],
+    [
+     "Dimensión geográfica",
+     [
+      "Local",
+      "Nacional"
+     ]
+    ]
+   ]
+  ],
+  "348": [
+   358,
+   "SOCIEDAD",
+   [
+    [
+     "Movimientos Sociales",
+     [
+      "Causas sociales, políticas culturales y económicas",
+      "Estrategias → movilización, protestas, difusión"
+     ]
+    ],
+    [
+     "Otras Instituciones",
+     [
+      "Gobierno, empresas, familias"
+     ]
+    ]
+   ]
+  ],
+  "360": [
+   368,
+   "Sociedad",
+   [
+    [
+     "Movimientos Sociales",
+     [
+      "Acción colectiva → Estrategias → Objetivos"
+     ]
+    ],
+    [
+     "Individuos",
+     []
+    ],
+    [
+     "Instituciones",
+     []
+    ],
+    [
+     "Cultura",
+     []
+    ]
+   ]
+  ],
+  "481": [
+   490,
+   "Estado de Bienestar",
+   [
+    [
+     "Servicios Públicos",
+     [
+      "Educación y Salud",
+      "Protección Social"
+     ]
+    ],
+    [
+     "Redistribución de Riqueza",
+     [
+      "Impuestos y Subsidios",
+      "Igualdad de Oportunidades"
+     ]
+    ]
+   ]
+  ],
+  "492": [
+   499,
+   "Estado de Bienestar",
+   [
+    [
+     "Pilares",
+     [
+      "(gratuidad, protección)"
+     ]
+    ],
+    [
+     "Origen histórico",
+     [
+      "(siglo XIX, posguerra)"
+     ]
+    ],
+    [
+     "Argumentos",
+     [
+      "a favor y en contra"
+     ]
+    ],
+    [
+     "Críticas",
+     [
+      "en contra"
+     ]
+    ]
+   ]
+  ],
+  "658": [
+   668,
+   "Movimientos Sociales",
+   [
+    [
+     "Teorías clásicas (lucha de clases)",
+     [
+      "Movimientos antiguos"
+     ]
+    ],
+    [
+     "Teoría de recursos (Olson)",
+     [
+      "Movimientos organizados"
+     ]
+    ],
+    [
+     "Teorías de identidad (europeas)",
+     [
+      "Nuevos movimientos sociales"
+     ]
+    ]
+   ]
+  ],
+  "830": [
+   839,
+   "Educación Popular",
+   [
+    [
+     "Acción política",
+     [
+      "Movilización social",
+      "Desarrollo de identidad"
+     ]
+    ],
+    [
+     "Construcción de paradigmas",
+     [
+      "Paradigmas emancipadores",
+      "Transformación del estado social"
+     ]
+    ]
+   ]
+  ],
+  "987": [
+   996,
+   "Comunicación en Movimientos",
+   [
+    [
+     "Redes digitales y plataformas",
+     [
+      "Difusión, movilización global",
+      "Horizontalidad y participación activa"
+     ]
+    ],
+    [
+     "Comunicación no verbal",
+     [
+      "Protestas, ocupación de espacios"
+     ]
+    ]
+   ]
+  ],
+  "1527": [
+   1538,
+   "Reforma Universitaria de Córdoba (1918)",
+   [
+    [
+     "Contexto social y político (1914-1918)",
+     [
+      "Alumnado + clase media + inmigración"
+     ]
+    ],
+    [
+     "Demanda reformista",
+     [
+      "Autonomía | Cogobierno | Libertad de cátedra",
+      "Justicia social"
+     ]
+    ]
+   ]
+  ],
+  "1720": [
+   1728,
+   "Movimientos Juveniles",
+   [
+    [
+     "Participación pública",
+     [
+      "Educación / Espacio urbano / Derechos"
+     ]
+    ],
+    [
+     "Diversidad de causas",
+     [
+      "Juventudes indígenas, migrantes, LGTBQ+"
+     ]
+    ]
+   ]
+  ],
+  "1910": [
+   1918,
+   "Movimiento Feminista",
+   [
+    [
+     "Orígenes históricos",
+     [
+      "Sufragismo, roles sociales y desigualdad"
+     ]
+    ],
+    [
+     "Corrientes contemporáneas",
+     [
+      "Radical / Igualdad / Liberal"
+     ]
+    ],
+    [
+     "Feminismo en Paraguay",
+     [
+      "Voto femenino, precursoras e hitos políticos"
+     ]
+    ]
+   ]
+  ],
+  "2104": [
+   2113,
+   "Movimiento Ecologista",
+   [
+    [
+     "Movimientos globales (Greenpeace, FFF, XR, FoE)",
+     [
+      "Cambio climático, biodiversidad, políticas ambientales"
+     ]
+    ],
+    [
+     "Movimientos regionales (Amazonía, minería, residuos, Paraguay)",
+     [
+      "Educación ambiental, conservación, gestión urbana"
+     ]
+    ]
+   ]
+  ],
+  "2272": [
+   2281,
+   "Movimiento Campesino en Paraguay",
+   [
+    [
+     "Orígenes históricos",
+     [
+      "Reforma agraria del Siglo XIX",
+      "Guerra de la Triple Alianza"
+     ]
+    ],
+    [
+     "Organizaciones actuales",
+     [
+      "MCNOC – demanda territorio",
+      "FNC – algodón y política agraria",
+      "ONAC, CONAMURI, MAP, FNLSV"
+     ]
+    ]
+   ]
+  ],
+  "2429": [
+   2437,
+   "Movimiento Social Urbano (Paraguay)",
+   [
+    [
+     "Comisiones Vecinales",
+     [
+      "Infraestructura, servicios"
+     ]
+    ],
+    [
+     "Participación Estudiantil",
+     [
+      "Educación, derechos profesores, salarios"
+     ]
+    ],
+    [
+     "Movilizaciones ciudadanas",
+     [
+      "Diversas causas (seguridad, igualdad, indemnización, paz)"
+     ]
+    ]
+   ]
+  ],
+  "2559": [
+   2568,
+   "Movimientos por Derechos Humanos",
+   [
+    [
+     "Igualdad de género",
+     [
+      "Feminismo"
+     ]
+    ],
+    [
+     "Igualdad LGBT+",
+     [
+      "Movimientos LGBT+",
+      "Contra gordofobia"
+     ]
+    ],
+    [
+     "Contra racismo y exclusión",
+     [
+      "Anti-racistas",
+      "Derechos de discapacitados"
+     ]
+    ]
+   ]
+  ]
+ },
+ "vtls": {
+  "259": [
+   266,
+   [
+    [
+     "Siglo XIX",
+     "Revolución Industrial → Cuestión Social"
+    ],
+    [
+     "",
+     "Surgimiento de desigualdades laborales y urbanas"
+    ],
+    [
+     "",
+     "Nacen respuestas políticas (socialismo, anarquismo, etc.)"
+    ]
+   ]
+  ],
+  "501": [
+   514,
+   [
+    [
+     "SIGLO XIX",
+     "Inicio de medidas sociales (huelgas, sindicatos, reclamos laborales)"
+    ],
+    [
+     "PRIMERAS RESPUESTAS ESTATALES",
+     "Reformas sociales"
+    ],
+    [
+     "POSGUERRA MUNDIAL",
+     "Consolidación del Estado de Bienestar"
+    ],
+    [
+     "SIGLOS XX-XXI",
+     "Evolución y tensiones en su implementación"
+    ]
+   ]
+  ],
+  "998": [
+   1008,
+   [
+    [
+     "Etapa tradicional",
+     "Mensajes unidireccionales"
+    ],
+    [
+     "Era digital",
+     "Redes y plataformas masivas"
+    ],
+    [
+     "Participación activa",
+     "Comunicación horizontal"
+    ],
+    [
+     "",
+     "Nuevas identidades colectivas y visibilidad amplia"
+    ]
+   ]
+  ],
+  "1207": [
+   1214,
+   [
+    [
+     "1910",
+     "Revolución Mexicana"
+    ],
+    [
+     "1952",
+     "Revolución Boliviana"
+    ],
+    [
+     "1959",
+     "Revolución Cubana"
+    ],
+    [
+     "1979",
+     "Revolución Sandinista"
+    ]
+   ]
+  ],
+  "1357": [
+   1369,
+   [
+    [
+     "1760-1770",
+     "Revolución Industrial (Inglaterra)"
+    ],
+    [
+     "1766",
+     "Huelga minera en México"
+    ],
+    [
+     "1796-1797",
+     "Conspiración de los Iguales (Francia)"
+    ],
+    [
+     "1811-1817",
+     "Ludditas (Inglaterra)"
+    ],
+    [
+     "1830",
+     "Rebeliones en Francia"
+    ],
+    [
+     "1833",
+     "Ley Fabril (UK)"
+    ],
+    [
+     "1834",
+     "Mártires de Tolpuddle"
+    ],
+    [
+     "1837",
+     "Movimiento Cartista (Carta del Pueblo)"
+    ],
+    [
+     "1848",
+     "Publicación de El Manifiesto Comunista"
+    ],
+    [
+     "1864",
+     "Fundación de la AIT (Primera Internacional)"
+    ],
+    [
+     "1866-1869",
+     "Congresos de AIT"
+    ],
+    [
+     "1876",
+     "Disolución de la AIT"
+    ]
+   ]
+  ],
+  "1540": [
+   1548,
+   [
+    [
+     "1903",
+     "Huelga estudiantil en Derecho"
+    ],
+    [
+     "1905",
+     "Huelga estudiantil en Medicina"
+    ],
+    [
+     "1917",
+     "Ola de huelgas obreras"
+    ],
+    [
+     "Abr 1918",
+     "Formación de FUA"
+    ],
+    [
+     "21 Jun 1918",
+     "Manifiesto Liminar"
+    ],
+    [
+     "Jul 1918",
+     "Congreso Nacional de Estudiantes"
+    ],
+    [
+     "1919-1933",
+     "Expansión latinoamericana de la Reforma"
+    ],
+    [
+     "1921",
+     "Programa implementado en todas las universidades argentinas"
+    ]
+   ]
+  ],
+  "1730": [
+   1736,
+   [
+    [
+     "2011",
+     "MANE (Colombia)"
+    ],
+    [
+     "2012",
+     "#YoSoy132 (México)"
+    ],
+    [
+     "2013",
+     "Movilizaciones en Brasil"
+    ],
+    [
+     "2015",
+     "Primavera Estudiantil (Paraguay)"
+    ],
+    [
+     "2017",
+     "Protestas contra enmienda (Paraguay)"
+    ],
+    [
+     "2018-actual",
+     "Expansión de movilizaciones juveniles y COVID-19"
+    ]
+   ]
+  ]
+ },
+ "htls": {
+  "100": [
+   104,
+   [
+    [
+     "1950s–1970s",
+     "Urbanización y reivindicaciones de derechos básicos"
+    ],
+    [
+     "1980s",
+     "Movilizaciones contra regímenes autoritarios"
+    ],
+    [
+     "1990s–2000s",
+     "Movimientos con identidad particular (género, etnicidad)"
+    ],
+    [
+     "2001–hoy",
+     "Articulación internacional y desafíos globales"
+    ]
+   ]
+  ],
+  "670": [
+   675,
+   [
+    [
+     "1960s",
+     "Movimientos de clase (Lucha de clases, revoluciones)"
+    ],
+    [
+     "1980s-90s",
+     "Ligero declive del interés"
+    ],
+    [
+     "Actualidad",
+     "Nuevos enfoques: Identidad, subjetividad, movilización y recursos"
+    ]
+   ]
+  ],
+  "841": [
+   845,
+   [
+    [
+     "1960s",
+     "Movimientos populares"
+    ],
+    [
+     "1980s",
+     "Formación de CEAAL y debates pedagógicos"
+    ],
+    [
+     "1990s-2000s",
+     "Desarrollo de EP en América Latina"
+    ],
+    [
+     "Hoy",
+     "Nuevos paradigmas y reflexiones críticas"
+    ]
+   ]
+  ]
+ }
+}
