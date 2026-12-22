@@ -67,6 +67,7 @@ details.ayuda p{margin:10px 0 0;}
 <option value="1.15">1.15×</option>
 <option value="1.3">1.3×</option>
 </select>
+<label class="chk"><input type="checkbox" id="modoClaro" checked> 🧠 Lectura clara</label>
 <select id="tono" title="Tono de voz">
 <option value="0.7">Tono grave</option>
 <option value="0.85">Tono bajo</option>
@@ -235,7 +236,7 @@ function playChunk(k){
   if(!st.playing || st.lesson<0) return;
   if(k >= st.chunks.length){ finishLesson(); return; }
   st.chunk = k;
-  const u = new SpeechSynthesisUtterance(st.chunks[k].textContent);
+  const u = new SpeechSynthesisUtterance(normalizarLectura(st.chunks[k].textContent));
   u.lang = selVoice ? selVoice.lang : 'es-ES';
   if(selVoice) u.voice = selVoice;
   u.rate = parseFloat(document.getElementById('vel').value);
@@ -313,6 +314,54 @@ document.getElementById('lista').addEventListener('click',e=>{
 
 // keepalive para navegadores que cortan la síntesis larga
 setInterval(()=>{ if(st.playing && !st.paused && synth.speaking){ synth.resume(); } },8000);
+
+// --- Normalización del texto para lectura natural ---
+var NUMTXT = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+var DECTXT = ['','','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+function numATexto(n){
+  if(n < NUMTXT.length) return NUMTXT[n];
+  if(n < 100){
+    var d = DECTXT[Math.floor(n/10)], r = n % 10;
+    return r ? d + ' y ' + NUMTXT[r] : d;
+  }
+  return String(n);
+}
+function romanoANum(s){
+  var map = {I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+  var total = 0;
+  for(var i=0;i<s.length;i++){
+    var v = map[s[i]], nx = map[s[i+1]];
+    total += (nx && nx > v) ? -v : v;
+  }
+  return total;
+}
+function normalizarLectura(t){
+  var ck = document.getElementById('modoClaro');
+  if(ck && !ck.checked) return t; // se puede desactivar si la voz ya lee bien
+  var s = t;
+  // abreviaturas → frases completas
+  s = s.replace(/EE\.\s*UU\./g, 'Estados Unidos de Norteamérica');
+  s = s.replace(/\svs\.?\s/gi, ' contra ');
+  s = s.replace(/YoSoy132/g, 'Yo Soy ciento treinta y dos');
+  s = s.replace(/UNANoTeCalles/g, 'U N A No Te Calles');
+  s = s.replace(/15-M/g, 'quince eme');
+  s = s.replace(/COVID-19/g, 'covid diecinueve');
+  s = s.replace(/P\.?O\.?S\.?/g, 'punto de venta'); // por si acaso, no afecta
+  // siglos en números romanos → palabras ("siglo XX" → "siglo veinte")
+  s = s.replace(/siglo\s+([IVXLCDM]+)\b/gi, function(m, r){
+    var n = romanoANum(r.toUpperCase());
+    return 'siglo ' + (n > 0 && n < 100 ? numATexto(n) : r);
+  });
+  // rangos de años con guión → "a" ("1864-1870" → "1864 a 1870")
+  s = s.replace(/(\d{3,4})\s*[-–]\s*(\d{3,4})/g, '$1 a $2');
+  // separador de miles con punto ("3.867" → "3867", "50.000" → "50000")
+  s = s.replace(/(\d{1,3})\.(\d{3})\b/g, '$1$2');
+  // siglas de 2 a 6 letras → deletreadas ("FSLN" → "F S L N", "FNC" → "F N C")
+  s = s.replace(/\b([A-ZÁÉÍÓÚÜÑ]{2,6})\b/g, function(m){ return m.split('').join(' '); });
+  // "1.15×" y similares no aparecen en el texto; limpiar símbolos sobrantes
+  s = s.replace(/×/g, ' por ');
+  return s;
+}
 
 // --- Funciones extra del reproductor ---
 var skipping = false;
