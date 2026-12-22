@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a3a5c">
+<title>Resúmenes Orales – Movimientos Sociales</title>
+<style>
+:root{--azul:#1a3a5c;--acento:#2e7d32;--fondo:#f4f6f8;--card:#ffffff;--txt:#222;--gris:#666;--hl:#fff3b0;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--txt);line-height:1.65;padding-bottom:120px;}
+header{background:var(--azul);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+header h1{margin:0;font-size:1.25rem;}
+header p.sub{margin:4px 0 10px;font-size:.85rem;opacity:.85;}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.controls select{padding:8px 10px;border-radius:8px;border:none;font-size:.9rem;max-width:100%;flex:1;min-width:120px;}
+.controls label.chk{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:7px 10px;border-radius:8px;font-size:.82rem;white-space:nowrap;}
+.progreso{font-size:.8rem;background:rgba(255,255,255,.15);border-radius:6px;padding:4px 10px;}
+main{max-width:800px;margin:0 auto;padding:14px;}
+article{background:var(--card);border-radius:14px;padding:18px 18px 14px;margin:16px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:5px solid var(--azul);}
+article.playing{border-left-color:var(--acento);box-shadow:0 3px 12px rgba(46,125,50,.25);}
+article.hecha{opacity:.72;}
+article.hecha h2{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#999;}
+h2{margin:0 0 10px;font-size:1.05rem;color:var(--azul);}
+.texto{font-size:1rem;}
+.texto .s{border-radius:4px;padding:1px 2px;}
+.texto .s.now{background:var(--hl);box-shadow:0 0 0 1px #e6c200;}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+button{border:none;border-radius:10px;padding:12px 16px;font-size:.95rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.b-play{background:var(--azul);color:#fff;}
+.b-play.on{background:var(--acento);}
+.b-stop{background:#e0e0e0;color:#333;}
+.b-hecha{background:#e8f5e9;color:#2e7d32;margin-left:auto;}
+.b-hecha.on{background:#2e7d32;color:#fff;}
+#player{position:fixed;left:0;right:0;bottom:0;background:var(--azul);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;z-index:30;box-shadow:0 -2px 10px rgba(0,0,0,.3);}
+#player.on{display:block;}
+.p-row{display:flex;align-items:center;gap:10px;}
+#p-title{margin-top:6px;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95;}
+#player .p-row2{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+#player .p-row2 select{padding:6px 8px;border:none;border-radius:8px;font-size:.8rem;background:rgba(255,255,255,.18);color:#fff;}
+#player .p-row2 select option{color:#222;background:#fff;}
+.p-chk{display:flex;align-items:center;gap:5px;font-size:.78rem;background:rgba(255,255,255,.18);padding:6px 8px;border-radius:8px;}
+.p-chk input{accent-color:#8bc34a;margin:0;}
+#p-time{font-size:.75rem;background:rgba(255,255,255,.15);padding:4px 8px;border-radius:6px;}
+#p-est{font-size:.75rem;opacity:.9;margin-left:auto;}
+#busca{flex:1;min-width:150px;padding:9px 12px;border:none;border-radius:8px;font-size:.9rem;}
+article.hide{display:none;}
+#player button{background:rgba(255,255,255,.18);color:#fff;padding:10px 14px;}
+#p-bar{height:4px;background:rgba(255,255,255,.25);border-radius:2px;margin-top:8px;overflow:hidden;}
+#p-fill{height:100%;width:0;background:#8bc34a;border-radius:2px;transition:width .3s;}
+footer{text-align:center;font-size:.75rem;color:#999;padding:20px;}
+details.ayuda{max-width:800px;margin:10px auto 0;background:var(--card);border-radius:14px;padding:12px 16px;font-size:.85rem;box-shadow:0 1px 4px rgba(0,0,0,.08);line-height:1.6;}
+details.ayuda summary{cursor:pointer;font-weight:600;color:var(--azul);}
+details.ayuda p{margin:10px 0 0;}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 Movimientos Sociales</h1>
+<p class="sub">Resúmenes para exposición oral · 20 lecciones con lector de voz</p>
+<div class="controls">
+<select id="voz" title="Voz del lector"></select>
+<select id="vel" title="Velocidad">
+<option value="0.8">0.8×</option>
+<option value="0.9">0.9×</option>
+<option value="1" selected>Normal</option>
+<option value="1.15">1.15×</option>
+<option value="1.3">1.3×</option>
+</select>
+<select id="tono" title="Tono de voz">
+<option value="0.7">Tono grave</option>
+<option value="0.85">Tono bajo</option>
+<option value="1" selected>Tono normal</option>
+<option value="1.15">Tono alto</option>
+<option value="1.3">Tono agudo</option>
+</select>
+<label class="chk"><input type="checkbox" id="auto" checked> Auto-siguiente</label>
+<span class="chk" id="lockbadge" style="cursor:default;opacity:.45">🔆 Mantener pantalla</span>
+<input id="busca" type="search" placeholder="🔍 Buscar lección o tema...">
+<span class="progreso" id="prog"></span>
+</div>
+</header>
+<main id="lista"></main>
+<details class="ayuda">
+<summary>🔊 ¿Cómo tener más voces nativas?</summary>
+<p><b>Android:</b> Ajustes → Idiomas y entrada de texto → Síntesis de voz → <i>Texto a voz de Google</i> → Instalar datos de voz. Ahí podés descargar varias variantes de español (España, EE. UU., México, Argentina…). Cada variante aparece luego en el selector de arriba (marcadas 📱 si funcionan sin internet, ☁️ si usan red).</p>
+<p><b>iPhone / iPad:</b> Ajustes → Accesibilidad → Contenido leído → Voces → Español. Podés descargar gratis voces adicionales como Jorge, Mónica, Paulina o Zelda, con distinto acento y velocidad.</p>
+<p><b>Truco:</b> combiná una voz con el <b>tono</b> (grave/agudo) del encabezado para que la misma voz suene distinta — por ejemplo, una lección con tono bajo y otra con tono alto, para repasar sin aburriros.</p>
+</details>
+<footer>Guía de estudio · Movimientos Sociales · Selecciona ▶ en una lección para escuchar</footer>
+<div id="player">
+<div class="p-row">
+<button id="p-prev" title="Lección anterior">⏮</button>
+<button id="p-back" title="Repetir frase">↺</button>
+<button id="p-toggle" title="Pausar / continuar">⏸</button>
+<button id="p-fwd" title="Saltar frase">↪</button>
+<button id="p-next" title="Siguiente lección">⏭</button>
+<button id="p-stop" title="Detener">⏹</button>
+</div>
+<div id="p-title">—</div>
+<div class="p-row2">
+<select id="p-vel" title="Velocidad">
+<option value="0.8">🐢 0.8×</option>
+<option value="0.9">0.9×</option>
+<option value="1" selected>1×</option>
+<option value="1.15">1.15×</option>
+<option value="1.3">🐇 1.3×</option>
+</select>
+<label class="p-chk"><input type="checkbox" id="rep">🔁 Repetir</label>
+<select id="sleep" title="Temporizador">
+<option value="0">⏱ Sin límite</option>
+<option value="15">⏱ 15 min</option>
+<option value="30">⏱ 30 min</option>
+<option value="45">⏱ 45 min</option>
+<option value="60">⏱ 60 min</option>
+</select>
+<span id="p-time"></span>
+<span id="p-est"></span>
+</div>
+<div id="p-bar"><div id="p-fill"></div></div>
+</div>
+<script>
+const DATA = [{"t": "Lección 1 – Movimientos Sociales: Concepto, Surgimiento, Características y Relación con el Poder", "x": "Los movimientos sociales son espacios de participación ciudadana donde la sociedad se organiza y actúa colectivamente para lograr objetivos comunes que buscan el cambio social frente a desigualdades e injusticias. Lo importante es que no son reacciones espontáneas: son coordinados, planificados y sostenidos en el tiempo. Surgen como respuesta a tensiones o injusticias sociales que actúan como catalizadores de la movilización, y sus motivaciones principales son los derechos humanos, la justicia social, la igualdad de género, la protección ambiental y los derechos civiles. Se sostienen en dos pilares: la identidad compartida —objetivos, ideas y creencias comunes— y la solidaridad colectiva, que genera sentido de pertenencia. Sus acciones típicas son manifestaciones, protestas, boicots y campañas de concientización para presionar a autoridades e instituciones. Estructuralmente son horizontales, menos jerárquicas, con recursos simbólicos y participación inclusiva y democrática. Mantienen una relación conflictiva con el poder: cuestionan las estructuras vigentes, generan resistencia social y pueden influir agendas políticas a largo plazo. En América Latina hay dos grandes expresiones: los movimientos urbanos, surgidos por problemas de vivienda, tenencia de tierras y servicios básicos —ejemplo FUCVAM en Uruguay, que logró leyes habitacionales—, y los rurales, que reclaman reforma agraria, como el MST de Brasil, uno de los más grandes del continente. Los nuevos movimientos combinan lo político y lo cultural, como el Zapatista en México y las protestas de Bolivia de 2003."}, {"t": "Lección 2 – La Cuestión Social y Tipos de Movimientos Sociales", "x": "La Cuestión Social es un término acuñado en el siglo XIX en Europa que designa los problemas derivados de la Revolución Industrial: pobreza, condiciones laborales injustas, enfermedades derivadas de la vida obrera, problemas de vivienda y conflictos sociales. Según Sergio Grez citando a James O. Morris, es el conjunto de consecuencias sociales, laborales e ideológicas generadas por la industrialización y la urbanización emergentes. Antes de la Revolución Industrial la economía era rural y artesanal; después, la burguesía acumuló el capital y los medios de producción mientras el proletariado sufría explotación y vida precaria. Frente a esto hubo tres tipos de respuestas: políticas, como las políticas sociales de Bismarck en el Imperio Alemán; ideológicas, como el socialismo, el comunismo y el anarquismo; y religiosas, como el catolicismo social. La perspectiva marxista la explica por intercambios desiguales entre burguesía y proletariado y propone la revolución; la liberal pide intervención estatal para equilibrar. Los movimientos se clasifican según cinco criterios: la cualidad del cambio (innovadores o progresistas vs. conservadores), el objetivo (estructurales o sociopolíticos vs. socioculturales), la estrategia (lógica instrumental que busca conquistar el poder vs. lógica expresiva que defiende identidades, como el movimiento LGBT), el desarrollo histórico (viejos, como el sufragismo, vs. nuevos, de sociedades postindustriales) y la dimensión geográfica: locales como Nuestras hijas de regreso a casa en Chihuahua, nacionales, o transnacionales como Greenpeace."}, {"t": "Lección 3 – La Sociedad como Escenario de la Acción Colectiva", "x": "La sociedad es un conjunto de individuos que coexisten en un mismo territorio, comparten normas y sistemas de organización, mantienen vínculos económicos, políticos y culturales e interactúan creando relaciones sociales complejas. La clave de la lección es que los movimientos sociales no son fuerzas externas a la sociedad: son expresión de la sociedad misma, porque surgen de demandas, aspiraciones y conflictos de grupos concretos. Eso sí, hay que diferenciar: la sociedad es un conjunto amplio y diverso, mientras que los movimientos son grupos organizados, con causas específicas y cambios coordinados y sostenidos. Un buen ejemplo es la dualidad del movimiento a favor del aborto —que surge de sectores que reclaman derechos reproductivos— frente al movimiento pro-vida, que defiende valores tradicionales: ambos son expresión de partes distintas de la misma sociedad. Sus estrategias principales son cuatro: movilización social coordinada para llamar la atención pública, protesta pacífica sin violencia, difusión de ideas a través de medios para sensibilizar, y presión política para incidir en decisiones y agendas. Las temáticas que abarcan van desde derechos humanos, igualdad de género y medio ambiente hasta educación, justicia social y derechos laborales, y su alcance puede ser local, nacional o global, con impacto internacional."}, {"t": "Lección 4 – El Bienestar Social y las Nuevas Reivindicaciones Sociales", "x": "El Estado de Bienestar es un modelo político-económico en el cual el Estado asume la responsabilidad de garantizar derechos sociales básicos a toda la población mediante la provisión de servicios públicos, la redistribución de la riqueza y políticas que mejoren la calidad de vida. Se logra mediante la intervención del Estado en la economía, impuestos y tasas que financian servicios universales, y la gestión de pensiones, subsidios por desempleo, invalidez u orfandad, y educación pública gratuita. Sus cinco pilares son: gratuidad de los servicios públicos en salud y educación, redistribución de la riqueza por impuestos progresivos, protección social con subsidios y seguridad, prestaciones laborales dignas y acceso a la vivienda. Sus antecedentes están en el siglo XIX con las reformas laborales, pero se consolidó tras la Segunda Guerra Mundial; ejemplos destacados son Países Bajos, Noruega, Suecia e Islandia, que combinan socialismo y capitalismo sin paralizar el dinamismo económico. A favor: mejora la calidad de vida de los desfavorecidos, garantiza educación gratuita y protege jubilados y trabajadores; los movimientos sociales y sindicales suelen apoyarlo. En contra: subsidios excesivos pueden generar dependencia, puede haber uso indebido de recursos, estrangular la economía si el Estado asume demasiadas funciones y reducir la motivación a trabajar. El debate central es cómo equilibrar justicia social con eficiencia económica. Y lo más importante: las limitaciones del modelo dieron lugar a nuevas reivindicaciones —género, ambiente, diversidad y derechos digitales—, pasando de demandas materiales hacia calidad de vida, reconocimiento y justicia social."}, {"t": "Lección 5 – Movimientos Sociales, Cambio Social y Movilización en América Latina", "x": "Los movimientos sociales son entidades colectivas que surgen ante desigualdades estructurales y participan en la modificación de las reglas sociales; en América Latina tuvieron un papel central en la historia del cambio social. Su estudio evolucionó: en los años 60-70 el foco era la lucha de clases y la revolución; en los 80-90 hubo un declive del interés académico; y en las últimas décadas el foco pasó a la subjetividad, la identidad y la acción colectiva. Hay cuatro teorías principales: la del comportamiento colectivo, de entreguerras, que veía la movilización como espontánea, irracional y disruptiva; la de la elección racional de Mancur Olson, según la cual los individuos participan cuando los beneficios superan los costos, lo que genera el problema del free rider o gorrón —quienes no participan pero obtienen beneficios—; la de la movilización de recursos, que sostiene que el movimiento depende de su capacidad de organizar y gestionar recursos humanos, económicos y organizativos, con figuras clave como el empresario movimientista; y las teorías europeas, que enfatizan la construcción de identidad colectiva a partir de experiencias compartidas y marcos culturales. Se distinguen los movimientos antiguos —base en la clase obrera, organización formalizada, objetivos económicos, ejemplos: sindicatos— de los nuevos —diversas identidades, organización flexible, objetivos de identidad, cultura y ambiente, ejemplos: ecologismo y feminismo—. Wallerstein aporta la categoría de movimientos antisistémicos, con estrategia de ganar poder dentro del Estado y transformar el sistema, y marca la crisis de 1968 como cambio de estrategias globales. Piqueras propone la perspectiva macrosociológica, combinando condiciones estructurales capital-trabajo, subjetividades y relaciones con el Estado. Finalmente: la movilización no siempre implica cambio social, pero el cambio social moderno está ligado a movilizaciones prolongadas."}, {"t": "Lección 6 – La Incidencia de la Educación Popular en los Movimientos Sociales", "x": "La Educación Popular es un enfoque educativo y corriente pedagógica que promueve la participación activa en el propio proceso de aprendizaje, parte de los saberes y experiencias de las personas —horizontalidad—, desarrolla conciencia crítica sobre las desigualdades y sistemas de poder, y se orienta a la transformación social, no solo a transmitir información. Su autor central es Paulo Freire, cuya obra Pedagogía del Oprimido es fundamental. Sus principios: diálogo y participación, horizontalidad entre educador y educando, compromiso con los sectores populares y aprendizaje colectivo. Su incidencia en los movimientos se ve en cinco funciones: concientización —identificar injusticias—, movilización social, empoderamiento comunitario, organización política y reivindicación de derechos humanos, género y acceso a recursos. Desde los años 80, el CEAAL, el Consejo de Educación de Adultos de América Latina, ha sido el espacio clave: promueve el debate y la sistematización, publica la revista La Piragua y organiza encuentros regionales. La EP trabaja con paradigmas emancipadores: conjuntos de ideas, creencias y prácticas que cuestionan desigualdades e inspiran acciones transformadoras, con tres dimensiones —gnoseológica o crítica de la realidad, político-ética comprometida con la justicia, y práctica transformadora en lo cotidiano—. Sus influencias teóricas incluyen el marxismo clásico, el neomarxismo, el pensamiento decolonial, los estudios de género, la filosofía andina, la pedagogía crítica de Freire y el pensar epistémico de Zemelman. Se refleja en experiencias como el zapatismo mexicano, el movimiento indígena de Bolivia y Ecuador —memoria, territorio, solidaridad—, el MST brasileño y las asambleas barriales y piqueteros argentinos."}, {"t": "Lección 7 – La Comunicación y los Nuevos Movimientos Sociales", "x": "La comunicación es clave para los movimientos sociales porque permite difundir mensajes, coordinar acciones colectivas, movilizar personas, construir identidad colectiva e influir en la opinión pública; en la era digital se transformó profundamente mediante redes y plataformas. Las herramientas son variadas: comunicación digital rápida, masiva y global —Facebook, Twitter, Instagram—, comunicación no verbal en espacios públicos como marchas y ocupaciones, medios alternativos comunitarios como radios y boletines, y formas creativas y estéticas como arte, música y símbolos. A diferencia de la comunicación tradicional unidireccional, los movimientos promueven una comunicación horizontal con participación activa, coproducción y diversidad de voces. Manuel Castells propone que todo movimiento tiene tres componentes: la identidad —quiénes son y en nombre de quién hablan—, el adversario —el actor percibido como obstáculo— y el objetivo social —la visión del orden social deseado—. Los movimientos ejercen dos derechos: el derecho a decir, que amplía la esfera pública democrática y rompe la narrativa de medios y políticos, y el derecho a dejarse ver, ocupando espacios urbanos y usando grafitis, carteles, emisoras comunitarias y webs frente a la invisibilidad que generan los medios dominantes. Además aprovechan fechas simbólicas como el 1 de mayo, Día de los Trabajadores, y el 28 de junio, Día Internacional del Orgullo LGBT, que rompen la normalidad y amplifican el mensaje. Un ejemplo real es el movimiento estudiantil de la Universidad del Cauca en Colombia, que define claramente su identidad, su adversario —el Estado— y su objetivo: la educación pública gratuita."}, {"t": "Lección 8 – Las Grandes Revoluciones Sociales en América Latina (Siglo XX)", "x": "En el siglo XX, América Latina vivió cuatro revoluciones sociales. La Mexicana (1910-1920) estalló contra Porfirio Díaz, que gobernó de 1876 a 1911 una dictadura modernizadora con desigualdad extrema, represión y concentración de tierras. Madero, detenido en 1910, difundió desde San Antonio el Plan de San Luis del 5 de octubre, convocando al levantamiento del 20 de noviembre. En mayo de 1911 Díaz renunció tras el Tratado de Ciudad Juárez. Símbolos de la época: la tienda de raya, donde los obreros compraban obligados a precios inflados generando servidumbre por deudas; la Decena Trágica de febrero de 1913, cuando Huerta dio el golpe y asesinó a Madero; y el Plan de Ayala del 28 de noviembre de 1911, de Zapata, con su lema 'la tierra es de quien la trabaja'. Cerró con la Constitución de 1917, con derechos sociales, reforma agraria y sindicalismo. La Boliviana (1952): tras la Depresión de 1929 y la derrota en la Guerra del Chaco (1932-35), el MNR ganó en 1951 pero le negaron el poder; el 9 de abril de 1952 el levantamiento popular lo instaló y trajo sufragio universal, nacionalización de minas y reforma agraria. La Cubana (1959): contra la dictadura de Batista, el Movimiento 26 de Julio —nombre por el asalto al Cuartel Moncada del 26 de julio de 1953— desembarcó en el yate Granma en 1956 con Fidel Castro, Raúl y el Che Guevara, y triunfó el 1 de enero de 1959 con Batista huyendo: reforma agraria, nacionalizaciones, salud y educación gratuitas, socialismo y ruptura con EE. UU. La Sandinista (1979): el FSLN, fundado en 1961 e inspirado en Augusto César Sandino, derrocó a la dinastía Somoza (1937-1979); luego enfrentó a la Contra, apoyada por EE. UU. en los años 80."}, {"t": "Lección 9 – El Movimiento Sindical: Orígenes, Reivindicaciones, Hechos y Fechas", "x": "El movimiento sindical nace con la Revolución Industrial en Inglaterra (1760-1770), que transformó el trabajo artesanal en trabajo de fábrica y creó el proletariado moderno. Según Engels, la respuesta obrera pasó de reacciones individuales espontáneas y violentas a la organización colectiva: trade-unions, sociedades mutualistas y sindicatos; para 1860 había más de 1.600 sindicatos ingleses. En América, la primera huelga documentada fue la minera de Real del Monte y Pachuca, México, el 15-16 de agosto de 1766, con la muerte del minero Manuel Barbosa y del alcalde mayor Miguel Ramón de Coca. Otros antecedentes que alimentaron la conciencia obrera: la Conspiración de los Iguales (1796-97, Francia), de Babeuf, que publicó el Manifiesto de los Iguales proponiendo la abolición de la propiedad privada y fue ejecutado en 1797; el movimiento luddita (1811-1817), que destruía maquinaria inspirado en el mítico Ned Ludd, reprimido con penas de muerte; y las rebeliones obreras europeas de 1830-1834, incluida la insurrección de tejedores de Lyon de 1831. Hitos clave: la Ley Fabril de 1802, primera regulación laboral, y la de 1833, que prohibió trabajar a menores de 9 años y limitó jornadas de 9 a 12 horas según edad; los mártires de Tolpuddle de 1834, seis trabajadores de una mutual agrícola deportados a Australia por juramento secreto, con gran protesta pública en Londres; el cartismo (1837-1840s), cuya Carta del Pueblo exigió sufragio universal masculino, voto secreto y pago a parlamentarios. El hito mayor: la Primera Internacional o AIT, fundada el 28 de septiembre de 1864 en Saint Martins Hall, Londres, con el lema 'Proletarios de todos los países, uníos', Marx redactando el Estatuto Provisional y el Manifiesto inaugural, y congresos en Ginebra (1866), Lausana (1867), Bruselas (1868) y Basilea (1869), donde debatió marxismo vs. anarquismo. Se disolvió en 1876."}, {"t": "Lección 10 – La Reforma Universitaria de Córdoba 1918", "x": "La Reforma Universitaria de Córdoba fue un hito fundacional del movimiento estudiantil latinoamericano. El contexto: Argentina tras la Primera Guerra Mundial, con nuevas corrientes liberales y socialistas, el ejemplo de la Revolución Rusa, urbanización acelerada, una clase media con aspiraciones educativas, inmigración, huelgas obreras en 1917 y apoyo del Partido Socialista y el Radical. Las universidades eran clericales y dogmáticas —la de Córdoba ofrecía principalmente teología y derecho—, y hubo huelgas estudiantiles previas en Derecho (1903) y Medicina (1905). El detonante fue la suspensión del Hospital de Clínicas y el conflicto por la elección de rector: los estudiantes apoyaban a Enrique Martínez Paz, pero ganó el jesuita Antonio Nores, lo que provocó la indignación y la invasión del recinto. En abril de 1918 se formó la Federación Universitaria Argentina (FUA), y el 21 de junio de 1918 se redactó el Manifiesto Liminar, que denunció el dominio clerical y dogmático, rechazó el viejo sistema de elección de autoridades, proclamó el derecho a la insurrección y llamó a los estudiantes de toda América Latina. Sus principios centrales: autonomía universitaria, cogobierno de profesores, estudiantes y egresados, libertad de cátedra, libertad académica, misión social de la universidad, asistencia libre, y gratuidad de la enseñanza. Resultados: renuncia de académicos tradicionales y reorganización con Eliseo Soaje como rector. Su expansión continental fue enorme: Perú (1919), Chile (1920), México (1921), Colombia (1922), Cuba (1923), Paraguay (1927), Brasil y Bolivia (1928) y Costa Rica (1933)."}, {"t": "Lección 11 – Los Movimientos Juveniles", "x": "Los movimientos juveniles son procesos colectivos protagonizados por jóvenes que buscan transformar aspectos sociales, culturales o políticos. Se caracterizan por la participación activa en el espacio público, el cuestionamiento de estructuras tradicionales, la diversidad de causas y el uso de nuevas formas de expresión. La juventud no es homogénea: influyen la clase, el género, la etnia y el contexto histórico. Hay dos modalidades: movimientos autónomos y horizontales, que rechazan los canales políticos tradicionales y priorizan la participación directa, y movimientos con interacción institucional, que dialogan con el Estado o se alinean con gobiernos progresistas. Cuatro casos emblemas: en Brasil, las jornadas de junio-julio de 2013, iniciadas por el Movimento pelo Passe Livre por el transporte gratuito y los Comits Populares da Copa contra los estadios, que se extendieron a más de 350 ciudades, ampliaron reclamos a educación y derechos, incluyeron los rolezinhos de jóvenes de periferia en centros comerciales y lograron la primera huelga general en 22 años; en Colombia, la MANE de 2011, surgida contra la reforma de la Ley 30 de 1992, con paro nacional y la consigna 'la gratuidad con calidad sí es posible', articulada con profesores y trabajadores; en México, YoSoy132, nacido en mayo de 2012 cuando Peña Nieto acusó de manipulados a estudiantes de la Iberoamericana —respondieron con un video de 131 estudiantes—, apartidista, pacifista y crítico de la concentración mediática, fortalecido tras la desaparición de los 43 de Ayotzinapa en 2014; y en Paraguay, UNANoTeCalles contra las prácticas clientelares y la corrupción del rector Froilán Peralta en la UNA, con organización horizontal en asambleas y logros como la destitución y encarcelamiento de funcionarios, y la Primavera Estudiantil de 2015, contra el modelo educativo mercantilizado, seguida de las protestas contra la enmienda constitucional de 2017."}, {"t": "Lección 12 – El Movimiento Feminista", "x": "El Movimiento Feminista agrupa acciones colectivas y teorías que luchan por la liberación de las mujeres y la igualdad de género, buscando transformar relaciones sociales en la familia, el trabajo, la educación y la política. No es homogéneo: tiene corrientes que debaten pero comparten la lucha contra la discriminación. Sus orígenes no están en un solo momento: hay ideas tempranas en la Edad Media, como Guillermine de Bohemia, y figuras marginadas como predicadoras y brujas, recuperadas como símbolos de resistencia. La lucha organizada empieza a mediados del siglo XIX con el sufragismo, que conquistó el derecho al voto entre los siglos XIX y XX. Las sufragistas de EE. UU. e Inglaterra usaron desde manifestaciones pacíficas hasta acciones radicales, porque ni el Iluminismo ni la Revolución Francesa extendieron la igualdad a las mujeres. Figuras posteriores clave: Eva Perón, que promovió en Argentina la ley del voto femenino de 1947; Emma Goldman, que conectó feminismo, clase obrera y sexualidad; y Simone de Beauvoir y Betty Friedan, fundamentadoras del feminismo contemporáneo con sus análisis sobre roles de género. Sus corrientes actuales: el feminismo radical busca transformar las estructuras patriarcales profundas, y el feminismo liberal apuesta a la igualdad dentro del sistema mediante educación y derechos legales. En Paraguay, el hito fue la Ley 704 del 5 de julio de 1961, que otorgó el voto femenino, con el antecedente de la Liga Paraguaya Pro-Derechos de la Mujer de 1951, fundada por universitarias con apoyo de la OEA; aunque en plena dictadura de Stroessner, sentó bases para luchas futuras. Tres pioneras: Ramona Ferreira, primera directora de periódico —fundó La Voz del Siglo en 1902, perseguida y exiliada, homenajeada por el colectivo Las Ramonas—; Josefina Plá, escritora y periodista; y Serafina Dávalos, primera abogada feminista, fundadora de la Escuela Mercantil de Niñas en 1904, autora de la tesis Humanismo y delegada al Primer Congreso Femenino Internacional de 1910."}, {"t": "Lección 13 – El Movimiento Ecologista", "x": "El movimiento ecologista, también llamado ecologismo o movimiento verde, es una organización social y política global que busca proteger y preservar el medio ambiente, partiendo de la idea de que el ser humano forma parte integral de la naturaleza. Su enfoque: promover educación ambiental, denunciar prácticas dañinas, influir en políticas públicas conservacionistas y construir una sociedad sostenible. Sus herramientas: educación, protestas y movilizaciones, denuncias públicas, promoción de leyes más estrictas y redes de activistas. Sus objetivos centrales: fomentar educación ambiental, promover leyes de responsabilidad ecológica, boicotear productos dañinos, alertar sobre industria y consumo, movilizar por reciclaje y garantizar aire, agua y tierra limpios. El movimiento moderno se consolida en los años 60, con el hito de Primavera Silenciosa de Rachel Carson (1962), que alertó sobre los efectos de los pesticidas, impulsado además por desastres ambientales y la preocupación atómica. A escala mundial: Greenpeace, fundada en 1971 en Vancouver, que protege océanos, lucha contra la deforestación y los combustibles fósiles; Amigos de la Tierra, de 1969 en San Francisco, por la justicia ambiental; Extinction Rebellion, de 2018 en Reino Unido, que exige emergencia climática, emisiones netas cero para 2025 y asambleas ciudadanas; y Fridays for Future, iniciada por Greta Thunberg en 2018 en Suecia, que exige reducir emisiones según la ciencia y limitar el calentamiento a 1,5 grados. En América Latina: defensa del Amazonas —frenar la deforestación y proteger territorios indígenas—, el movimiento indígena ambiental con consulta previa, el movimiento contra la minería a gran escala en Perú, Colombia, Chile y Guatemala, la transición energética y la conservación marina. En Paraguay: OPADES (2015), el Partido Verde (2005) y A Todo Pulmón (2009), de arborización y educación ambiental."}, {"t": "Lección 14 – El Movimiento Campesino: Orígenes y Manifestaciones en Paraguay", "x": "El movimiento campesino agrupa a organizaciones de trabajadores rurales y pequeños productores que luchan por acceso a la tierra, reforma agraria efectiva, soberanía alimentaria y mejores condiciones de vida. Su origen histórico: en la etapa fundacional, el gobierno de José Gaspar Rodríguez de Francia recuperó tierras de la corona, los jesuitas, la Iglesia y terratenientes, arrendándolas a bajo costo a campesinos con la condición de producirlas. Pero tras la Guerra de la Triple Alianza (1864-1870), la devastación y la Constitución liberal de 1870 permitieron devolver tierras confiscadas y vender grandes extensiones a la oligarquía nacional y capitales argentinos y brasileños, consolidando un sistema agrario dual: latifundios por un lado, campesinos minifundistas por el otro. En los 70 hubo modernización agrícola y colonización en la Región Oriental, pero el cierre de la frontera agrícola generó migración rural-urbana y ocupación de tierras fiscales; hacia 1980 el modelo se agotó. Símbolo de la explotación: los mensú, trabajadores rurales de los yerbales con adelantos anotados en libretas que generaban deudas mayores a sus salarios, una cuasi-esclavitud retratada en 'Yo soy purajhei' de Mauricio Cardozo Ocampo y en Hijo de Hombre de Augusto Roa Bastos. Las organizaciones actuales: la MCNOC, Mesa Coordinadora Nacional de Organizaciones Campesinas, que agrupa más de 30 organizaciones; la FNC, Federación Nacional Campesina, enfocada en el algodón y contra las políticas neoliberales; CONAMURI, de mujeres campesinas e indígenas; el MAP, contra la soja transgénica; y el FNLSV, Frente Nacional de Lucha por la Soberanía y la Vida. Sus formas de acción: ocupaciones de tierras, cortes de ruta, diálogo con autoridades, educación comunitaria y alianzas. Según Zibechi (2003), muestran autonomía partidaria, identidad cultural y arraigo territorial."}, {"t": "Lección 15 – El Movimiento Social Urbano en Paraguay", "x": "El Movimiento Social Urbano es un conjunto de acciones colectivas protagonizadas por ciudadanos que se organizan para mejorar sus condiciones de vida, influir en la agenda pública y exigir el cumplimiento de derechos sociales. En Paraguay se expresa a través de comisiones vecinales, organizaciones comunitarias, asociaciones estudiantiles y movilizaciones ciudadanas, con demandas sobre servicios públicos, seguridad, educación, salud, ambiente, derechos humanos y justicia social. Las Comisiones Vecinales de Fomento Urbano organizan a los vecinos por infraestructura, servicios y políticas locales, pero dependen de la autorización de la intendencia según la Ley Orgánica Municipal, lo que limita su articulación. El marco legal: la Constitución Nacional garantiza el derecho de asociación libre —nadie puede ser obligado a pertenecer a una— y el derecho de reunión y manifestación sin permiso previo, siempre que se respeten el orden público y los derechos de terceros. Sin embargo, la llamada 'ley del marchódromo', que establece horarios y lugares para las marchas, es criticada por restringir ese derecho; la Ley de Educación reconoce los centros estudiantiles aunque a veces las autoridades los limitan. ¿Por qué se moviliza la ciudadanía? Porque el Estado no garantiza plenamente los derechos sociales, y se usan métodos convencionales y no convencionales: marchas, protestas, ocupaciones, sentatas y huelgas. Ejemplos: las marchas por justicia tras el incendio de Ycuá Bolaños, con actos dominicales y la Coordinadora de Víctimas y Familiares; el Movimiento Nacional de Víctimas de la Dictadura Stroessner exigiendo indemnizaciones frente al Panteón de los Héroes; la marcha del Grupo de Acción Gay, Lésbico y Transgénero por igualdad y contra políticas homofóbicas; las alfombras humanas antimilitaristas contra la guerra de Irak; las acciones por la Ley Seca; las sentatas de la Fenaes por el boleto estudiantil; los reclamos universitarios y los paros docentes con aumento salarial del 35 al 37 por ciento; y las movilizaciones por la educación en guaraní."}, {"t": "Lección 16 – Movimientos en Favor de los Derechos Humanos", "x": "Los movimientos en favor de los derechos humanos son agrupaciones sociales que luchan por eliminar la discriminación en todas sus formas, garantizar igualdad de trato y oportunidades, y promover políticas públicas que respeten y amplíen derechos. Se conforman a partir de experiencias de exclusión histórica o sistemática de grupos humanos marginados por razones culturales, sociales o estructuras de poder. No son un bloque homogéneo: agrupan diversas luchas. Los movimientos feministas luchan por igualdad de género, contra normas culturales que perpetúan la desigualdad, y por acceso igualitario a derechos civiles, sociales y económicos. Los movimientos LGBT abogan por los derechos de lesbianas, gays, bisexuales y transgénero, buscando eliminar la discriminación por orientación sexual e identidad de género, y reivindican matrimonio igualitario, adopción e inclusión. Los movimientos contra el racismo combaten la discriminación racial y étnica y las prácticas estructurales. Y los movimientos de personas con discapacidad buscan igualdad de oportunidades, accesibilidad, eliminación de barreras e inclusión educativa, laboral y social. En Paraguay, el ejemplo central es la RCTD, la Red Contra Toda Forma de Discriminación, una coalición de organizaciones que promueve leyes antirdiscriminación, políticas inclusivas y la coordinación de distintos grupos en equipos de trabajo por agenda común. Un caso de causa nueva es la lucha contra la gordofobia: los colectivos denuncian la negligencia médica de atribuir todos los problemas de salud al peso, exigen evaluaciones integrales y luchan contra la estigmatización corporal. Estos movimientos suelen trabajar en solidaridad porque sus objetivos se superponen —igualdad y justicia social—, aunque enfrentan tensiones y resistencias de grupos reaccionarios que ven en estas reivindicaciones cambios culturales que desafían visiones tradicionales sobre familia, sexualidad y género."}, {"t": "Lección 17 – Las Organizaciones y Logros de Indígenas y Afrodescendientes en Paraguay", "x": "Los movimientos indígenas en Paraguay son expresiones colectivas de las comunidades originarias que buscan reconocimiento de su identidad cultural, social y política, acceso a tierras ancestrales, participación política y defensa de sus derechos territoriales, culturales y lingüísticos. Emergieron más tarde que en otros países de la región por la larga dictadura de Alfredo Stroessner (1954-1989), que reprimió toda organización indígena; desde los años 2000 alcanzaron mayor visibilidad. Hubo movimientos político-electorales: el Movimiento 19 de Abril y el Movimiento 11 de Octubre, ambos surgidos hacia 2000 con base en el Chaco, y el MIP, Movimiento Indígena Plurinacional, fundado en 2016 como MPIP, que amplió su alcance a ambas regiones y propuso la democracia intercultural, cuestionando el modelo liberal tradicional, aunque con obstáculos económicos y burocráticos. Datos clave: Paraguay tiene 19 pueblos indígenas en 5 familias lingüísticas —guaraní, mayoritaria, maskoy, zamuco, mataco-mataguayo y guaicurú—, concentrados en Canindeyú y Caaguazú en la Región Oriental, y Presidente Hayes y Boquerón en el Chaco. El marco legal: la Constitución de 1992, cuyo Capítulo V reconoce a los pueblos indígenas como grupos culturales anteriores al Estado, con derechos a identidad étnica, propiedad comunitaria, participación y educación acorde; el Convenio 169 de la OIT, ratificado por Paraguay; y la Ley de Lenguas de 2017, que reconoce oficialmente las lenguas indígenas junto al español y el guaraní. Los afro-paraguayos, descendientes de africanos traídos en la colonia, son una comunidad pequeña —entre 0,13 y 2 por ciento de la población— con comunidades principales en Kambá Kua (Fernando de la Mora), Kambá Kokue (Paraguarí) y Pardos Libres (Emboscada); el Censo de 2012 registró 3.867 personas, aunque se cree que la cifra real es mayor. Sus organizaciones: la Red Paraguaya de Afrodescendientes, la Comisión Afrodescendiente de Kambá Koku y la Asociación Afroparaguaya Kamba Cuá, que realizó un censo propio en 2007. Luchan por reconocimiento legal como minoría étnica, preservación cultural y acceso a derechos."}, {"t": "Lección 18 – El Ciberactivismo", "x": "El ciberactivismo es una forma de participación política y social que utiliza internet y las tecnologías digitales —redes sociales, blogs, correos, transmisiones en vivo, podcasts— para difundir información, generar debate social, organizar acciones colectivas y presionar a autoridades y actores de poder. Es una herramienta clave de la era moderna porque conecta ideas, moviliza personas y amplifica mensajes a gran escala sin estructuras tradicionales. Sus elementos: el origen individual —muchas iniciativas empiezan con una persona que quiere llamar la atención sobre un problema y se transforma en comunidad— y las redes sociales como herramienta principal de difusión. Sus ventajas: rapidez, alcance global y bajo costo. Dos casos de estudio: primero, el 15-M español, que durante las protestas y acampadas usó la difusión en tiempo real —imágenes y videos compartidos desde las plazas—, debates virtuales en foros y grupos digitales para planificar acciones, campañas virales con hashtags e imágenes, y la internacionalización del mensaje, que inspiró movimientos en otros países. Segundo, Black Lives Matter, que nació en 2013 como hashtag tras la muerte del joven Trayvon Martin en Estados Unidos, denunciando crímenes raciales e injusticias estructurales; ganó fuerza tras el asesinato de Michael Brown en 2014 y se hizo mundial tras la muerte de George Floyd en 2020, usando redes para documentar violencia policial, movilizar protestas pacíficas, concienciar audiencias y presionar por reformas sociales y legales. BLM demuestra cómo un movimiento digital puede transformarse en una fuerza social y política influyente con impacto global."}, {"t": "Lección 19 – El Movimiento Sindical en la Actualidad", "x": "Los sindicatos surgieron en el siglo XIX como respuesta a las condiciones de la Revolución Industrial y desde entonces fueron clave en la conquista de derechos como jornadas más humanas, seguridad social, salarios justos y protecciones laborales. Sus funciones principales hoy son seis: la negociación colectiva, que equilibra el poder entre empleadores y trabajadores estableciendo salarios, horarios y beneficios; la defensa de derechos laborales, contra la discriminación y por la igualdad de género; la acción política y social, influyendo en políticas de empleo, educación y seguridad social; la formación y educación de sus miembros; las acciones de protesta como huelgas y paros cuando las negociaciones fracasan; y la solidaridad entre trabajadores a nivel nacional e internacional. El contexto actual es de declive: la afiliación disminuyó en muchos países por la globalización de la producción, que debilitó industrias fuertemente sindicalizadas; la expansión del sector servicios y de empleos atípicos —temporales, informales o digitales— donde la sindicalización es menor; y el avance de la tecnología y la automatización. Durante la pandemia de COVID-19, los sindicatos promovieron el diálogo social, trabajaron por seguridad laboral, protección social y reconocimiento de riesgos, y brindaron asesoría legal, campañas de concientización, capacitación y fondos de emergencia. Los posibles escenarios futuros son cuatro: marginación, si sigue cayendo la afiliación; dualización, fuertes solo en sectores tradicionales sin alcanzar a informales y precarios; sustitución, desplazados por ONG, agencias de empleo o redes alternativas; y revitalización, la oportunidad: adaptar métodos a las nuevas formas de trabajo, formar alianzas con otros movimientos y usar tecnologías, con ejemplos recientes como la sindicalización de trabajadores de plataformas digitales."}, {"t": "Lección 20 – La Globalización y los Movimientos Sociales: El Foro Social Mundial", "x": "La globalización es un proceso de integración económica, política y cultural a escala mundial que generó avances tecnológicos e interconexión, pero también fuertes críticas: desigualdades económicas entre países y grupos sociales, explotación laboral en contextos vulnerables, deuda externa que limita el desarrollo de los Estados, y riesgos de la agricultura transgénica y los modelos extractivos. Ante estos efectos surgieron movimientos sociales que denuncian una globalización desequilibrada y buscan redirigirla hacia un enfoque más justo, equitativo y ambientalmente responsable, planteando también propuestas culturales y de vida alternativas. El hito histórico fueron las protestas de Seattle del 30 de noviembre de 1999: alrededor de 50.000 personas se congregaron para bloquear la reunión ministerial de la Organización Mundial del Comercio, interrumpieron su desarrollo normal y reunieron a una amplia diversidad de movimientos sociales con un objetivo común, marcando el inicio de una movilización global contra la globalización excluyente. De esa dinámica surge el Foro Social Mundial: espacios donde organizaciones civiles, movimientos sociales, sindicatos, académicos y ciudadanos de todo el mundo se reúnen para debatir, intercambiar experiencias, compartir propuestas y construir alternativas a la globalización dominante, como plataformas horizontales, abiertas y plurales. Punto clave: no rechazan la globalización en sí, sino sus formas neoliberales y excluyentes. Sus propuestas incluyen redes cooperativas de producción, consumo y financiamiento, y educación liberadora con cultura de paz, bajo el lema 'Otro mundo es posible'. Los FSM representan resistencia frente a las políticas que generan desigualdad y construcción de alternativas, e impulsaron la glocalización: la conexión entre lo local y lo global en la acción social."}];
+const lista = document.getElementById('lista');
+const synth = window.speechSynthesis;
+let selVoice = null;
+let st = {lesson:-1, chunk:0, chunks:[], playing:false, paused:false};
+
+// estado "estudiada" en localStorage
+let hechas = {};
+try{ hechas = JSON.parse(localStorage.getItem('ms_hechas')||'{}'); }catch(e){}
+
+function chunkText(t){
+  const parts = t.match(/[^.!?…]+[.!?…]*\s*/g) || [t];
+  const out = []; let buf = '';
+  for(const p of parts){ buf += p; if(buf.length >= 120){ out.push(buf.trim()); buf=''; } }
+  if(buf.trim()) out.push(buf.trim());
+  return out;
+}
+
+DATA.forEach((les,i)=>{
+  const art = document.createElement('article');
+  art.id = 'les'+i;
+  const chunks = chunkText(les.x);
+  const spans = chunks.map((c,j)=>'<span class="s" data-i="'+j+'">'+esc(c)+' </span>').join('');
+  art.innerHTML = '<h2>Lección '+(i+1)+' · '+esc(les.t.replace(/^Lección \d+ – /,''))+'</h2>'+
+    '<div class="texto">'+spans+'</div>'+
+    '<div class="btns">'+
+    '<button class="b-play" id="b'+i+'">▶ Escuchar</button>'+
+    '<button class="b-stop" data-stop="'+i+'">⏹ Detener</button>'+
+    '<button class="b-hecha" id="h'+i+'">✓ Estudiada</button>'+
+    '</div>';
+  lista.appendChild(art);
+  art.querySelector('.b-play').onclick = ()=>{ if(st.lesson===i && st.paused){ synth.resume(); st.paused=false; setPlayUI(); return;} speak(i); };
+  art.querySelector('.b-stop').onclick = ()=>stopAll();
+  const hb = art.querySelector('.b-hecha');
+  hb.onclick = ()=>{ hechas[i]=!hechas[i]; localStorage.setItem('ms_hechas',JSON.stringify(hechas)); paintHechas(); };
+});
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function paintHechas(){
+  let n=0;
+  DATA.forEach((_,i)=>{
+    const art=document.getElementById('les'+i);
+    const hb=document.getElementById('h'+i);
+    if(hechas[i]){ art.classList.add('hecha'); hb.classList.add('on'); hb.textContent='✓ Estudiada'; n++; }
+    else{ art.classList.remove('hecha'); hb.classList.remove('on'); hb.textContent='✓ Estudiada'; }
+  });
+  document.getElementById('prog').textContent = n+'/20 lecciones';
+}
+paintHechas();
+
+// voces
+function loadVoices(){
+  const sel = document.getElementById('voz');
+  const todas = synth.getVoices();
+  if(!todas.length) return; // se reintenta más abajo (Android a veces demora)
+  const es = todas.filter(v=>v.lang && v.lang.toLowerCase().startsWith('es'));
+  sel.innerHTML = '';
+  if(es.length){
+    const g = document.createElement('optgroup');
+    g.label = '🇪🇸 Español (recomendadas)';
+    es.forEach(v=>{
+      const o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = (v.localService?'📱 ':'☁️ ')+v.name+(v.lang?' — '+v.lang:'');
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  }
+  const otras = todas.filter(v=>!es.includes(v));
+  if(otras.length){
+    const g = document.createElement('optgroup');
+    g.label = '🌐 Otras voces del dispositivo (leen español con su acento)';
+    otras.forEach(v=>{
+      const o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = (v.localService?'📱 ':'☁️ ')+v.name+' ('+v.lang+')';
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  }
+  // restaurar la voz elegida en sesiones anteriores
+  const guardada = localStorage.getItem('ms_voz');
+  if(guardada && todas.some(v=>v.name===guardada)){
+    sel.value = guardada;
+    selVoice = todas.find(v=>v.name===guardada);
+  } else {
+    const pref = es.find(v=>/419|MX|US|AR|ES/i.test(v.lang+v.name)) || es[0];
+    if(pref){ sel.value = pref.name; selVoice = pref; }
+  }
+}
+synth.onvoiceschanged = loadVoices;
+loadVoices();
+// reintento: en Android las voces aparecen tarde, sondeo hasta 10 veces
+var vTries = 0;
+var vTimer = setInterval(function(){
+  vTries++;
+  if(synth.getVoices().length){ loadVoices(); clearInterval(vTimer); }
+  else if(vTries > 12){ clearInterval(vTimer); }
+}, 400);
+document.getElementById('voz').onchange = e=>{
+  selVoice = synth.getVoices().find(v=>v.name===e.target.value) || selVoice;
+  try{ localStorage.setItem('ms_voz', e.target.value); }catch(err){}
+};
+
+function speak(i){
+  stopAll(true);
+  st.lesson = i; st.chunk = 0; st.playing = true; st.paused = false;
+  st.chunks = Array.from(document.querySelectorAll('#les'+i+' .s'));
+  setPlayUI();
+  keepAwake();
+  playChunk(0);
+}
+function playChunk(k){
+  if(!st.playing || st.lesson<0) return;
+  if(k >= st.chunks.length){ finishLesson(); return; }
+  st.chunk = k;
+  const u = new SpeechSynthesisUtterance(st.chunks[k].textContent);
+  u.lang = selVoice ? selVoice.lang : 'es-ES';
+  if(selVoice) u.voice = selVoice;
+  u.rate = parseFloat(document.getElementById('vel').value);
+  u.pitch = parseFloat(document.getElementById('tono').value) || 1;
+  u.onstart = ()=>{
+    st.chunks.forEach(s=>s.classList.remove('now'));
+    st.chunks[k].classList.add('now');
+    st.chunks[k].scrollIntoView({behavior:'smooth',block:'center'});
+    updateSticky();
+  };
+  u.onend = ()=>{ if(st.playing && !skipping) playChunk(k+1); };
+  u.onerror = e=>{ if(e.error!=='interrupted' && e.error!=='canceled' && st.playing && !skipping) playChunk(k+1); };
+  synth.speak(u);
+}
+function finishLesson(){
+  const i = st.lesson;
+  hechas[i]=true; localStorage.setItem('ms_hechas',JSON.stringify(hechas)); paintHechas();
+  if(document.getElementById('rep').checked){ speak(i); return; }
+  if(document.getElementById('auto').checked && i+1 < DATA.length){
+    speak(i+1);
+  } else { stopAll(); }
+}
+function stopAll(silent){
+  st.playing=false; st.paused=false; st.lesson=-1;
+  synth.cancel();
+  allowSleep();
+  document.querySelectorAll('.s.now').forEach(s=>s.classList.remove('now'));
+  setPlayUI();
+}
+function setPlayUI(){
+  DATA.forEach((_,i)=>{
+    const b=document.getElementById('b'+i);
+    const a=document.getElementById('les'+i);
+    if(st.lesson===i && st.playing){ b.classList.add('on'); b.textContent = st.paused?'▶ Continuar':'⏸ Pausar'; a.classList.add('playing'); }
+    else{ b.classList.remove('on'); b.textContent='▶ Escuchar'; a.classList.remove('playing'); }
+  });
+  const pl=document.getElementById('player');
+  if(st.lesson>=0){ pl.classList.add('on'); } else { pl.classList.remove('on'); }
+  updateSticky();
+}
+function updateSticky(){
+  if(st.lesson<0) return;
+  const t='Lección '+(st.lesson+1)+': '+DATA[st.lesson].t.replace(/^Lección \d+ – /,'');
+  document.getElementById('p-title').textContent = t+' ('+(st.chunk+1)+'/'+st.chunks.length+')';
+  document.getElementById('p-fill').style.width = (100*(st.chunk+1)/st.chunks.length)+'%';
+  document.getElementById('p-toggle').textContent = st.paused?'▶':'⏸';
+  var remTxt = st.chunks.slice(st.chunk+1).map(function(s){return s.textContent;}).join(' ');
+  var palabras = remTxt.split(/\s+/).filter(Boolean).length;
+  var rate = parseFloat(document.getElementById('vel').value)||1;
+  var seg = Math.round(palabras/155*60/rate);
+  document.getElementById('p-est').textContent = '~'+Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0')+' restantes';
+}
+// botones que alternan entre ▶ Escuchar y ⏸ Pausar dentro de la tarjeta
+DATA.forEach((_,i)=>{
+  const b=document.getElementById('b'+i);
+  b.addEventListener('click',()=>{ /* ya manejado arriba; aquí solo refresco UI */ setTimeout(setPlayUI,50); });
+});
+document.getElementById('p-toggle').onclick = ()=>{
+  if(st.paused){ synth.resume(); st.paused=false; keepAwake(); }
+  else { synth.pause(); st.paused=true; allowSleep(); }
+  setPlayUI();
+};
+document.getElementById('p-stop').onclick = ()=>stopAll();
+
+// pause/resume global también desde el botón de la tarjeta cuando está sonando esa lección
+document.getElementById('lista').addEventListener('click',e=>{
+  const b=e.target.closest('.b-play'); if(!b) return;
+  const i=parseInt(b.id.slice(1));
+  if(st.lesson===i && st.playing && !st.paused){
+    synth.pause(); st.paused=true; allowSleep(); setPlayUI();
+  } else if(st.lesson===i && st.paused){
+    synth.resume(); st.paused=false; keepAwake(); setPlayUI();
+  }
+},true);
+
+// keepalive para navegadores que cortan la síntesis larga
+setInterval(()=>{ if(st.playing && !st.paused && synth.speaking){ synth.resume(); } },8000);
+
+// --- Funciones extra del reproductor ---
+var skipping = false;
+function skipSentence(d){
+  if(st.lesson<0 || !st.chunks.length) return;
+  var t = st.chunk + d;
+  if(t < 0) t = 0;
+  if(t >= st.chunks.length) t = st.chunks.length - 1;
+  if(t === st.chunk && d < 0){ /* repetir frase actual */ }
+  skipping = true; synth.cancel();
+  setTimeout(function(){ skipping = false; if(st.playing) playChunk(t); }, 80);
+}
+function goLesson(d){
+  if(st.lesson < 0) return;
+  var n = st.lesson + d;
+  if(n >= 0 && n < DATA.length) speak(n);
+}
+document.getElementById('p-prev').onclick = function(){ goLesson(-1); };
+document.getElementById('p-next').onclick = function(){ goLesson(1); };
+document.getElementById('p-back').onclick = function(){ skipSentence(-1); };
+document.getElementById('p-fwd').onclick = function(){ skipSentence(1); };
+
+// velocidad sincronizada entre header y reproductor (aplica al instante)
+var velSel = document.getElementById('vel');
+var pVelSel = document.getElementById('p-vel');
+pVelSel.value = velSel.value;
+function restartChunk(){
+  if(st.playing && !st.paused){
+    var c = st.chunk;
+    skipping = true; synth.cancel();
+    setTimeout(function(){ skipping = false; if(st.playing) playChunk(c); }, 80);
+  }
+}
+velSel.onchange = function(){ pVelSel.value = velSel.value; restartChunk(); };
+pVelSel.onchange = function(){ velSel.value = pVelSel.value; restartChunk(); };
+
+// temporizador de apagado
+var sleepId = null, sleepTick = null, sleepEnd = null;
+document.getElementById('sleep').onchange = function(e){
+  if(sleepId){ clearTimeout(sleepId); clearInterval(sleepTick); sleepId=null; sleepEnd=null; document.getElementById('p-time').textContent=''; }
+  var m = parseInt(e.target.value);
+  if(m > 0){
+    sleepEnd = Date.now() + m*60000;
+    sleepId = setTimeout(function(){ stopAll(); sleepEnd=null; document.getElementById('p-time').textContent='⏹ Detenido'; }, m*60000);
+    sleepTick = setInterval(function(){
+      if(!sleepEnd){ clearInterval(sleepTick); return; }
+      var s = Math.max(0, Math.round((sleepEnd-Date.now())/1000));
+      document.getElementById('p-time').textContent = '⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+    }, 1000);
+  }
+};
+
+// buscador de lecciones
+document.getElementById('busca').addEventListener('input', function(e){
+  var q = e.target.value.trim().toLowerCase();
+  DATA.forEach(function(les,i){
+    var texto = (les.t + ' ' + les.x).toLowerCase();
+    document.getElementById('les'+i).classList.toggle('hide', !!q && !texto.includes(q));
+  });
+});
+
+// atajos de teclado (útil en PC): espacio = pausa, flechas = saltar frase
+document.addEventListener('keydown', function(e){
+  if(e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if(e.code === 'Space' && st.lesson >= 0){ e.preventDefault(); document.getElementById('p-toggle').click(); }
+  if(e.code === 'ArrowRight') skipSentence(1);
+  if(e.code === 'ArrowLeft') skipSentence(-1);
+});
+
+// ---- Mantener la pantalla encendida durante la lectura ----
+let wakeLock = null, silentCtx = null, awake = false;
+async function keepAwake(){
+  awake = true; updLock();
+  try{
+    if('wakeLock' in navigator && document.visibilityState === 'visible'){
+      if(!wakeLock){
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', ()=>{ wakeLock = null; updLock(); });
+      }
+      updLock(); return;
+    }
+  }catch(e){}
+  // Fallback: audio silencioso en loop (mantiene la pantalla activa en navegadores sin Wake Lock)
+  try{
+    if(!silentCtx){
+      silentCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = silentCtx.createOscillator();
+      const gain = silentCtx.createGain();
+      gain.gain.value = 0.00001;
+      osc.frequency.value = 30;
+      osc.connect(gain); gain.connect(silentCtx.destination);
+      osc.start();
+    } else { silentCtx.resume(); }
+  }catch(e){}
+  updLock();
+}
+function allowSleep(){
+  awake = false;
+  try{ if(wakeLock){ const wl = wakeLock; wakeLock = null; wl.release(); } }catch(e){ wakeLock = null; }
+  try{ if(silentCtx && silentCtx.state === 'running') silentCtx.suspend(); }catch(e){}
+  updLock();
+}
+function updLock(){
+  const b = document.getElementById('lockbadge');
+  if(!b) return;
+  b.style.opacity = awake ? '1' : '.45';
+  b.textContent = awake ? '🔆 Pantalla activa' : '🔆 Mantener pantalla';
+}
+document.addEventListener('visibilitychange', ()=>{
+  // el Wake Lock se libera solo cuando la pestaña queda en segundo plano: re-pedirlo al volver
+  if(document.visibilityState === 'visible' && st.lesson >= 0 && st.playing && !st.paused) keepAwake();
+});
+
+window.addEventListener('beforeunload',()=>{ synth.cancel(); allowSleep(); });
+</script>
+</body>
+</html>
